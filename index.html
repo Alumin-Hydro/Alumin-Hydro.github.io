@@ -354,35 +354,41 @@
         </div>
       </div>
 
-      <!-- IYPT-Skill -->
+      <!-- SplatCraft -->
       <div class="project">
         <div class="p-top">
-          <h3><span class="ic">🧪</span>
-            <a href="https://github.com/Alumin-Hydro/IYPT-Skill" target="_blank" rel="noopener">IYPT-Skill</a>
+          <h3><span class="ic">📸</span>
+            <a href="https://github.com/Alumin-Hydro/splatcraft" target="_blank" rel="noopener">SplatCraft</a>
             <span class="badge published"><span class="en">Open source</span><span class="zh">开源</span></span>
           </h3>
         </div>
-        <div class="subttl"><span class="en">A published Claude Code plugin for physics-competition problems</span><span class="zh">已发布的物理竞赛解题 Claude 插件</span></div>
+        <div class="subttl"><span class="en">Photo / video → 3D Gaussian Splatting → VRChat asset, in one command</span><span class="zh">照片 / 视频 → 3D 高斯泼溅 → VRChat 资产，一条命令搞定</span></div>
         <div class="en">
-          <p>A plugin (published on GitHub) that walks an AI through a full IYPT / physics-competition problem as a pipeline:
-             physics analysis ⇄ adversarial review → simulation &amp; visualization ⇄ design review → slides. The point isn't
-             "solving" — it's <span class="k">turning a deliberately under-specified problem into a falsifiable one</span>:
-             a "spec book" pins down the conditions the problem left out, an "assumption ledger" records every simplification
-             together with the inequality that justifies it and the boundary where it fails, and a "mechanism budget" forces
-             every "negligible" to come with an order-of-magnitude number. A fresh-context adversarial reviewer then attacks
-             the writeup with a concrete list of errors. It came straight out of my CYPT experience.</p>
+          <p>A single command turns real-world photos — or a video — into 3D assets you can drop into VRChat. Two paths:
+             <span class="k">Splat Mode</span> renders the Gaussian splats directly for photorealistic worlds and props, and
+             <span class="k">Mesh Mode</span> converts to a mesh with CoACD convex-decomposition collision for avatars and interactive
+             props. The pipeline chains COLMAP camera-pose estimation → 3DGS training (nerfstudio splatfacto → .ply) → an optional
+             TSDF-fused, decimated, collision-ready mesh → a packaged VRChat asset with performance validation and Unity import notes.</p>
+          <p>One detail I like: for video input the frames aren't sampled uniformly — motion-blurred frames are <span class="k">worse than
+             nothing</span> for structure-from-motion, so it cuts the clip into N time windows and keeps only the sharpest frame
+             (highest Laplacian variance) in each. It exists because every off-the-shelf option was either a paid cloud service,
+             couldn't output 3DGS at all, or left you hand-wiring six fragile steps together.</p>
         </div>
         <div class="zh">
-          <p>一套已在 GitHub 发布的 Claude Code 插件，让 AI 按流水线完整攻下一道 IYPT / 物理竞赛题：物理分析 ⇄ 对抗式审稿 →
-             仿真验证与可视化 ⇄ 设计审查 → 幻灯片。它的核心不是"解题"，而是<span class="k">把故意欠定的赛题补全成一个可证伪的物理问题</span>：
-             用"设定书"把题目没给的条件显式定死，用"假设台账"把每条简化连同它成立的不等式判据和失效边界一起记账，用"机制预算"逼着每个"可忽略"
-             都给出数量级数字；写完后由一个全新上下文的对抗式审稿人拿着具体错误清单反复攻击。这个项目直接源于我打 CYPT 的经验。</p>
+          <p>一条命令，把实物照片——或者一段视频——变成能直接丢进 VRChat 的 3D 资产。两条路径：<span class="k">Splat 模式</span>直接渲染高斯泼溅，
+             做照片级真实感的世界与道具；<span class="k">Mesh 模式</span>转成带 CoACD 凸分解碰撞体的网格，做 Avatar 与可交互道具。流水线把
+             COLMAP 相机位姿估计 → 3DGS 训练（nerfstudio splatfacto → .ply）→ 可选的 TSDF 融合、减面、带碰撞体的网格 → 打包成带性能校验和
+             Unity 导入说明的 VRChat 资产，全部串成一条命令。</p>
+          <p>一个我自己比较满意的细节：视频输入时不是均匀抽帧——运动模糊的帧对 SfM 来说<span class="k">比没有还糟</span>，所以把视频切成 N 个时间窗，
+             每个窗里只留最锐利（拉普拉斯方差最高）的那一帧。做它的起因是现成工具要么是收费云服务、要么根本不输出 3DGS、要么就得自己手动串六个易碎的步骤。</p>
         </div>
         <div class="tags en">
-          <span class="tag">Agent pipeline</span><span class="tag">Physics-modeling rigor</span><span class="tag">Open-source tool</span>
+          <span class="tag">3D Gaussian Splatting</span><span class="tag">COLMAP / SfM</span><span class="tag">nerfstudio</span>
+          <span class="tag">Pipeline design</span><span class="tag">Mesh + collision (CoACD)</span><span class="tag">VRChat</span>
         </div>
         <div class="tags zh">
-          <span class="tag">Agent 流水线</span><span class="tag">物理建模严谨性</span><span class="tag">开源工具</span>
+          <span class="tag">3D 高斯泼溅</span><span class="tag">COLMAP / SfM</span><span class="tag">nerfstudio</span>
+          <span class="tag">流水线设计</span><span class="tag">Mesh + 碰撞体（CoACD）</span><span class="tag">VRChat</span>
         </div>
       </div>
 
@@ -499,8 +505,8 @@
       <div class="sec-head"><h2><span class="en">More Explorations</span><span class="zh">更多探索</span></h2></div>
       <div class="explore">
         <div class="ex">
-          <h4><span class="ic">📸</span> <a href="https://github.com/Alumin-Hydro/splatcraft" target="_blank" rel="noopener">SplatCraft</a></h4>
-          <p><span class="en">One-click photo/video → 3D Gaussian-splat assets usable in VRChat.</span><span class="zh">一键把照片 / 视频转成 VRChat 可用的 3D 高斯泼溅资产。</span></p>
+          <h4><span class="ic">🌀</span> <a href="https://github.com/Alumin-Hydro/Affective_Substrate_V2" target="_blank" rel="noopener">Affective Substrate V2</a></h4>
+          <p><span class="en">An autonomous chaotic dynamical system that holds "affect" in its own state — not in the prompt — and modulates an LLM by injecting steering directions into the residual stream. Gated by hard falsifiability checks (Lyapunov chaos λ&gt;0, input-sensitivity) you're not allowed to relax.</span><span class="zh">一个自主的混沌动力系统，把"情绪"携带在自身状态里（而非塞进上下文），靠向残差流注入 steering 方向来调制 LLM；用一组不许放宽阈值的可证伪 gate（Lyapunov 混沌 λ&gt;0、输入敏感性）验证它是否真的"活着"。</span></p>
         </div>
         <div class="ex">
           <h4><span class="ic">🤖</span> <span class="en">Personal AI agent sandbox</span><span class="zh">个人 AI Agent 沙盒</span></h4>
